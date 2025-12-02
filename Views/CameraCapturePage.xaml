@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:cv="clr-namespace:Camera.MAUI;assembly=Camera.MAUI"
+             x:Class="SAAD.Views.CameraCapturePage">
+
+    <Grid>
+
+        <!-- FUNDO VERMELHO -->
+        <BoxView Color="#AAFF0000" />
+
+        <!-- CAMERA RECORTADA EM FORMA DE ELIPSE -->
+        <cv:CameraView x:Name="cameraView"
+                       AutoStartPreview="False"
+                       CamerasLoaded="CameraView_CamerasLoaded"
+                       VerticalOptions="FillAndExpand"
+                       HorizontalOptions="FillAndExpand">
+            <cv:CameraView.Clip>
+                <EllipseGeometry Center="200,350"
+                                 RadiusX="180"
+                                 RadiusY="260" />
+            </cv:CameraView.Clip>
+        </cv:CameraView>
+
+        <!-- UI -->
+        <VerticalStackLayout VerticalOptions="End"
+                             Padding="20"
+                             Spacing="15">
+
+            <Label x:Name="InstructionLabel"
+                   Text="Posicione seu rosto na moldura"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Button x:Name="CaptureButton"
+                    Text="Identificar"
+                    Clicked="CaptureButton_Clicked"
+                    BackgroundColor="White"
+                    TextColor="Black"
+                    CornerRadius="25"
+                    HeightRequest="55"
+                    FontAttributes="Bold" />
+
+            <ActivityIndicator x:Name="LoadingIndicator"
+                               IsRunning="False"
+                               IsVisible="False"
+                               Color="White" />
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
